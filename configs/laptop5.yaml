@@ -13,7 +13,7 @@ capacity:
   regional_max_cores: 5
 
 profiles:
-  device: data/rpi.csv          # 유닛 1..15
+  device: data/rpi.csv          # 유닛 1..15 (RPi 실측)
   server: data/laptop.csv       # 유닛 1..45 x 코어 1..5
   sizes: data/sizes.csv
   statistic: median_ms          # median_ms | p95_ms
@@ -45,11 +45,12 @@ workload:
   theta_trace: data/theta_trace.csv
 
 channel:
-  bandwidth_hz: 1.0e8
+  bandwidth_hz: 1.0e+8          # PyYAML needs the exponent sign, "1.0e8" loads as a string
   tx_power_w: 0.5
   noise_power_w: 2.0e-9
   distance_m: [30, 100]
-  shadowing_db: 8.0
+  shadowing_db: 0.0             # 8 dB = sensitivity only: with 8 dB, 2 of 10 devices fall to 2-8 Mbps and
+                                # their input alone takes 0.6-2.3 s to send, so tx queues diverge for any pod config
 
 cost:
   alpha_edge: 1.2
