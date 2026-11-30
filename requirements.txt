@@ -1,6 +1,9 @@
-# torch/torchvision must be identical on RPi (py3.13) and laptop WSL (py3.14), both aarch64 CPU wheels from PyPI.
-torch==2.14.1
-torchvision==0.29.2
+# torch/torchvision must be identical on RPi (py3.13) and laptop WSL (py3.14).
+# CPU-only aarch64 builds: the PyPI default pulls CUDA builds (+3 GB nvidia libs, mismatched cu130/cu132).
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+torch==2.14.1+cpu
+torchvision==0.29.2+cpu
 numpy
 pandas
 numba

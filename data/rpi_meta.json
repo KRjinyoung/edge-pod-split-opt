@@ -1,0 +1,38 @@
+{
+  "time_utc": "2026-11-30T13:43:56.947738+00:00",
+  "host": "raspberrypi",
+  "platform": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "torch": "2.14.1+cpu",
+  "torch_config_parallel": [
+    "ATen/Parallel:",
+    "\tat::get_num_threads() : 4",
+    "\tat::get_num_interop_threads() : 4",
+    "OpenMP 201511 (a.k.a. OpenMP 4.5)",
+    "\tomp_get_max_threads() : 4",
+    "Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)"
+  ],
+  "cpu_model": "0xd08",
+  "lscpu": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A72\nModel:                                   3\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r0p3\nFrequency boost:                         disabled\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             1800.0000\nCPU min MHz:                             600.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm crc32 cpuid\nL1d cache:                               128 KiB (4 instances)\nL1i cache:                               192 KiB (4 instances)\nL2 cache:                                1 MiB (1 instance)\nNUMA node(s):                            2\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "os_cpu_count": 4,
+  "warmup": 20,
+  "reps": 100,
+  "units": 15,
+  "torch_threads": 4,
+  "thermal_before": {
+    "vcgencmd_temp": "temp=56.9'C",
+    "vcgencmd_throttled": "throttled=0x0",
+    "thermal_zones_c": {
+      "thermal_zone0": 56.965
+    },
+    "governor": "performance"
+  },
+  "thermal_after": {
+    "vcgencmd_temp": "temp=79.3'C",
+    "vcgencmd_throttled": "throttled=0x0",
+    "thermal_zones_c": {
+      "thermal_zone0": 79.367
+    },
+    "governor": "performance"
+  }
+}

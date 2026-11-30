@@ -1,0 +1,79 @@
+{
+  "time_utc": "2026-11-30T13:53:04.694814+00:00",
+  "host": "JINYOUNG-PC",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-aarch64-with-glibc2.43",
+  "python": "3.14.4",
+  "torch": "2.14.1+cpu",
+  "torch_config_parallel": [
+    "ATen/Parallel:",
+    "\tat::get_num_threads() : 10",
+    "\tat::get_num_interop_threads() : 10",
+    "OpenMP 201511 (a.k.a. OpenMP 4.5)",
+    "\tomp_get_max_threads() : 10",
+    "Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)"
+  ],
+  "cpu_model": "0x001",
+  "lscpu": "Architecture:                            aarch64\nCPU op-mode(s):                          64-bit\nByte Order:                              Little Endian\nCPU(s):                                  10\nOn-line CPU(s) list:                     0-9\nVendor ID:                               Qualcomm\nModel name:                              Oryon\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                0x1\nBogoMIPS:                                38.40\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng afp rpres\nL1d cache:                               960 KiB (10 instances)\nL1i cache:                               1.9 MiB (10 instances)\nL2 cache:                                120 MiB (10 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-9\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, but not BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "os_cpu_count": 10,
+  "warmup": 20,
+  "reps": 100,
+  "thermal_before": {
+    "vcgencmd_temp": null,
+    "vcgencmd_throttled": null,
+    "thermal_zones_c": {},
+    "governor": null
+  },
+  "runs": [
+    {
+      "cores": 1,
+      "cpus": [
+        2
+      ],
+      "torch_threads": 1
+    },
+    {
+      "cores": 2,
+      "cpus": [
+        2,
+        3
+      ],
+      "torch_threads": 2
+    },
+    {
+      "cores": 3,
+      "cpus": [
+        2,
+        3,
+        4
+      ],
+      "torch_threads": 3
+    },
+    {
+      "cores": 4,
+      "cpus": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "torch_threads": 4
+    },
+    {
+      "cores": 5,
+      "cpus": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "torch_threads": 5
+    }
+  ],
+  "thermal_after": {
+    "vcgencmd_temp": null,
+    "vcgencmd_throttled": null,
+    "thermal_zones_c": {},
+    "governor": null
+  }
+}
