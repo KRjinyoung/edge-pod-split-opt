@@ -38,8 +38,8 @@ correction:
                                 # all scenarios incl. 2x5: 1.24 (sensitivity)
 
 workload:
-  num_devices: 5                # sweep 후 확정
-  tau_ms: 200                   # sweep 후 확정
+  num_devices: 4                # from results/sweep_laptop5.csv (docs/assumptions.md)
+  tau_ms: 800
   epoch_seconds: 120
   arrival_phase: synchronized   # synchronized | random
   theta_trace: data/theta_trace.csv
@@ -64,4 +64,17 @@ schemes: [proposed, fo, ssp, tsp]
 
 sweep:
   num_devices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-  tau_ms: [100, 150, 200, 250, 300, 350, 400, 450, 500]
+  tau_ms: [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1400, 1600]  # <= 300 infeasible for any M
+
+# python -m sim.sweep --sensitivity: each variant overrides the base config at workload M, tau
+sensitivity:
+  - {name: shadowing_8dB, set: {channel.shadowing_db: 8.0}}
+  - {name: interference_1.24, set: {correction.interference_factor: 1.24}}
+  - {name: no_interference, set: {correction.interference_factor: 1.0}}
+  - {name: p95_profiles, set: {profiles.statistic: p95_ms}}
+  - {name: random_phase, set: {workload.arrival_phase: random}}
+  - {name: a_0, set: {cost.cold_start_a: 0.0}}
+  - {name: a_4, set: {cost.cold_start_a: 4.0}}
+  - {name: w2_0, set: {cost.w2: 0.0}}
+  - {name: w2_2, set: {cost.w2: 2.0}}
+  - {name: distance_30_200m, set: {channel.distance_m: [30, 200]}}
