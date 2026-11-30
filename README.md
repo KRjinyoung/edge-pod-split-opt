@@ -50,7 +50,7 @@ epoch별 최적 구성 (PB, PT, NB, CB, NT, CT)과 정규화 지연 L = E[ζ]/τ
 - Θ에 따라 PT가 45 → 0 → 45로 U자로 움직이고, Proposed는 코어가 남는 쪽에 pod를 2개까지 씁니다 (논문 Fig. 2와 같은 경향).
 - **논문과 다른 점:** Proposed가 모든 epoch에서 PB = 0을 골라 FO와 같은 해가 됩니다.
   RPi에서 head를 1유닛만 돌려도 80 ms(PB = 15면 914 ms)가 걸리고, 중간 데이터도 입력(0.6 MB)보다 큰 1.6–12.8 MB라 전부 넘기는 것이 항상 낫습니다.
-  논문(Jetson GPU)에서는 PB가 1과 11 사이를 오갑니다.
+  논문(Jetson GPU)에서는 PB가 논문 표기 기준 1(단말 연산 없음, 이 레포의 PB = 0)과 11 사이를 오갑니다.
 - τ ≤ 300 ms는 단말 1대여도 해가 없습니다. 입력 전송(~45 ms) + 노트북 4코어로 VGG-19 전체(~213 ms, 보정 포함)만으로 프레임 하나가 τ를 넘습니다.
   전체 sweep: [results/sweep_laptop5.csv](results/sweep_laptop5.csv)
 
@@ -123,3 +123,7 @@ python -m sim.sweep --config configs/laptop5.yaml --sensitivity
 - 최적화는 epoch마다 탐욕적으로 풀기 때문에 J2가 이전 구성에 따라 달라집니다. 일부 sweep 지점에서는 비교 기법의 누적 비용이 더 낮기도 합니다.
 
 전체 가정 목록: [docs/assumptions.md](docs/assumptions.md), 논문 요약: [docs/paper_summary.md](docs/paper_summary.md)
+
+## 라이선스
+
+코드는 [MIT License](LICENSE). 원 논문 PDF는 저작권 때문에 포함하지 않았습니다.
