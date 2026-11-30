@@ -24,10 +24,18 @@ profiling:
   laptop_cores: [1, 2, 3, 4, 5]
   laptop_first_core: 2          # c cores -> CPUs {2..2+c-1}; CPUs 0-1 left for the OS
   rpi_threads: 4                # host comes from RPI_HOST (scripts/rpi_profile.sh)
+  range_samples: 30             # profile_ranges.py: random (i, j) unit ranges
+  range_cores: [1, 3, 5]
+  interference_reps: 50
+  interference_ranges: [[0, 45], [0, 37], [15, 45]]   # (start, end) units
+  # [cores per process, processes] on CPUs 0..9. Theta leaves <= 4 cores total per epoch, so <= 4 pods;
+  # 10 x 1-core peaked at 7.6 GB of 7.5 GB WSL RAM (swap risk).
+  interference_scenarios: [[5, 2], [1, 4], [2, 2]]
 
 correction:
-  range_factor: 1.0             # profile_ranges.py 결과로 갱신
-  interference_factor: 1.0      # interference.py 결과로 갱신
+  range_factor: 1.04            # data/range_correction.csv: mean 1.040 (1/3/5 cores: 1.030/1.047/1.044)
+  interference_factor: 1.16     # data/interference.csv: mean of 4x1 and 2x2 scenarios (<= 4 AI cores per epoch).
+                                # all scenarios incl. 2x5: 1.24 (sensitivity)
 
 workload:
   num_devices: 5                # sweep 후 확정

@@ -12,7 +12,6 @@ import argparse
 import csv
 import json
 import os
-import subprocess
 import sys
 import tempfile
 import time
@@ -66,7 +65,7 @@ def main():
     if args.child_out:
         return measure_one(cfg, args.child_out)
 
-    from profiling.measure import base_meta, thermal
+    from profiling.measure import base_meta, pinned_popen, thermal
     pc = cfg["profiling"]
     first = pc["laptop_first_core"]
     meta = base_meta() | {"warmup": pc["warmup"], "reps": pc["reps"], "thermal_before": thermal(),
@@ -76,10 +75,10 @@ def main():
         for c in pc["laptop_cores"]:
             cpus = set(range(first, first + c))
             part = os.path.join(tmp, f"{c}.json")
-            subprocess.run([sys.executable, "-m", "profiling.profile_laptop", "--config", args.config,
-                            "--child-out", part],
-                           check=True, env=os.environ | {"OMP_NUM_THREADS": str(c)},
-                           preexec_fn=lambda cpus=cpus: os.sched_setaffinity(0, cpus))
+            p = pinned_popen([sys.executable, "-m", "profiling.profile_laptop", "--config", args.config,
+                              "--child-out", part], cpus)
+            if p.wait():
+                raise SystemExit(f"child for {c} cores failed")
             with open(part) as f:
                 r = json.load(f)
             rows += r.pop("rows")

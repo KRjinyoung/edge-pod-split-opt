@@ -27,6 +27,14 @@ def time_fn(fn, x, warmup, reps):
     }
 
 
+def pinned_popen(cmd, cpus, **kw):
+    """Start cmd pinned to cpus from exec, so every torch/OpenMP worker inherits the mask.
+    (Pinning only the main thread after torch started its pool lets workers float.)"""
+    cpus = set(cpus)
+    return subprocess.Popen(cmd, env=os.environ | {"OMP_NUM_THREADS": str(len(cpus))},
+                            preexec_fn=lambda: os.sched_setaffinity(0, cpus), **kw)
+
+
 def _sh(cmd):
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout.strip()
