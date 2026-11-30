@@ -11,3 +11,6 @@ venv/
 # 대용량 원시 로그
 results/raw/
 *.log
+
+# Windows에서 복사할 때 생기는 메타데이터 파일
+*:Zone.Identifier
