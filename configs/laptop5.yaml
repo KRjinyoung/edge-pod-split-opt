@@ -1,0 +1,51 @@
+# 기본 설정: 엣지·리전 각 5코어 (노트북), 단말 RPi 4B
+name: laptop5
+seed: 42
+
+model:
+  name: vgg19
+  num_units: 45
+  pb_max: 15
+  input_shape: [3, 224, 224]
+
+capacity:
+  edge_max_cores: 5
+  regional_max_cores: 5
+
+profiles:
+  device: data/rpi.csv          # 유닛 1..15
+  server: data/laptop.csv       # 유닛 1..45 x 코어 1..5
+  sizes: data/sizes.csv
+  statistic: median_ms          # median_ms | p95_ms
+
+correction:
+  range_factor: 1.0             # profile_ranges.py 결과로 갱신
+  interference_factor: 1.0      # interference.py 결과로 갱신
+
+workload:
+  num_devices: 5                # sweep 후 확정
+  tau_ms: 200                   # sweep 후 확정
+  epoch_seconds: 120
+  arrival_phase: synchronized   # synchronized | random
+  theta_trace: data/theta_trace.csv
+
+channel:
+  bandwidth_hz: 1.0e8
+  tx_power_w: 0.5
+  noise_power_w: 2.0e-9
+  distance_m: [30, 100]
+  shadowing_db: 8.0
+
+cost:
+  alpha_edge: 1.2
+  alpha_regional: 1.0
+  cold_start_a: 2.0
+  w1: 1.0
+  w2: 1.0
+
+load_balancing: jsq             # jsq | round_robin
+schemes: [proposed, fo, ssp, tsp]
+
+sweep:
+  num_devices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  tau_ms: [100, 150, 200, 250, 300, 350, 400, 450, 500]
