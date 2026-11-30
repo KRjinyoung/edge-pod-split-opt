@@ -1,10 +1,10 @@
 #!/bin/bash
 # Copy code to the RPi, run profiling/profile_rpi.py there under nohup, wait, fetch data/rpi.csv + meta.
-# Usage: RPI_HOST=pi@192.168.45.198 scripts/rpi_profile.sh [configs/laptop5.yaml]
+# Usage: RPI_HOST=pi@<rpi-ip> scripts/rpi_profile.sh [configs/laptop5.yaml]
 # Needs SSH key auth and ~/dpc-venv on the RPi (same torch/torchvision as requirements.txt).
 set -euo pipefail
 CFG=${1:-configs/laptop5.yaml}
-HOST=${RPI_HOST:-pi@192.168.45.198}
+HOST=${RPI_HOST:?set RPI_HOST, e.g. pi@<rpi-ip>}
 DIR=dpc
 VENV=dpc-venv
 SSH="ssh -o BatchMode=yes $HOST"

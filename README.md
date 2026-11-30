@@ -1,7 +1,13 @@
-# dpc-split-computing-repro
+# Edge Pod Configuration & Split Computing — Reproduction on RPi 4B + Laptop
 
 BigComp 2026 「Dynamic Pod Configuration for FPS-Compliant Split Computing in AI-RAN」 논문의 분할점·pod 구성 공동 최적화 문제를
 라즈베리파이 4B(단말)와 노트북(엣지·리전)에서 실측한 레이어별 지연으로 다시 풀어, 이 하드웨어에서의 최적 분할점과 pod 구성을 구한 프로젝트입니다.
+
+## 요약
+
+- 단말(RPi 4B)과 서버(노트북 코어 1–5)의 VGG-19 레이어별 지연을 직접 측정하고, 이를 이벤트 단위 큐 시뮬레이터에 넣어 epoch마다 (PB, PT, NB, CB, NT, CT)를 전수 탐색했습니다.
+- 단말 4대, τ = 800 ms에서 Proposed는 10개 epoch 모두 τ를 지켰고, TSP는 6개, SSP는 0개 epoch에서만 지켰습니다.
+- 논문과 달리 이 하드웨어에서는 단말에서 연산하지 않는 것(PB = 0)이 항상 최적이었습니다. RPi CPU가 느리고 앞단 중간 데이터가 입력보다 크기 때문입니다.
 
 ## 원 논문
 
@@ -83,6 +89,19 @@ python -m sim.sweep --config configs/laptop5.yaml --sensitivity
 
 노트북 측정은 WSL2 안에서, 전원 연결 + Windows 전원 모드 "최고 성능"으로 했습니다. 같은 config면 시뮬레이션 결과는 같습니다 (seed 고정).
 
+## 코드 구조
+
+| 경로 | 내용 |
+| --- | --- |
+| `common/` | VGG-19를 45개 유닛으로 펼치기, 구간 서브모델, config 로더 |
+| `profiling/` | RPi·노트북 레이어별 지연, 구간 보정계수, 동시 실행 간섭 측정 |
+| `sim/` | 무선 전송률, 큐 시뮬레이터(numba), 비용 J1·J2, 전수 탐색, 비교 기법, sweep, 그림 |
+| `tests/` | 손계산 케이스와 전수 탐색 대조 테스트 (pytest 63개) |
+| `configs/laptop5.yaml` | 모든 상수 (seed 포함) |
+| `data/` | 측정 결과 CSV + 측정 환경 메타데이터 JSON |
+| `results/` | 시뮬레이션 결과 CSV와 그림 |
+| `docs/` | 논문 요약, 가정 목록 |
+
 ## 측정값과 가정
 
 **실측:**
@@ -99,7 +118,7 @@ python -m sim.sweep --config configs/laptop5.yaml --sensitivity
 - 해가 없는 epoch는 E[ζ] 최소 해를 고릅니다 (모든 기법 동일).
 
 **한계:**
-- 단말은 RPi 1대 측정값을 M대에 복제했고, 실제 k3s pod나 네트워크로 돌린 것이 아닙니다 (실측 테스트베드는 선택 확장).
+- 단말은 RPi 1대 측정값을 M대에 복제했고, 실제 k3s pod나 네트워크로 돌린 것이 아닙니다 (k3s 기반 실측 테스트베드는 향후 과제).
 - 5+5코어라 τ를 논문 수준(수십~수백 ms)으로 낮추면 해가 없습니다. 결과는 τ = 800 ms에서의 비교입니다.
 - 최적화는 epoch마다 탐욕적으로 풀기 때문에 J2가 이전 구성에 따라 달라집니다. 일부 sweep 지점에서는 비교 기법의 누적 비용이 더 낮기도 합니다.
 
