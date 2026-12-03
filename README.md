@@ -19,19 +19,20 @@ Reproduction of the joint split-point and pod-configuration problem from the Big
 | --- | --- |
 | Device | Raspberry Pi 4B (CPU, 4 threads) |
 | Edge / regional | Laptop, Qualcomm Oryon 10 cores (WSL2), split into 5 cores each |
-| Model | VGG-19, 45 layers = Conv·ReLU·MaxPool 37 + AvgPool·Flatten 1 + FC·ReLU·Dropout 7 |
+| Model | VGG-19 split into 45 units (each Conv, ReLU, Pool, FC, etc. counted as one): Conv·ReLU·MaxPool 37 + AvgPool·Flatten 1 + FC·ReLU·Dropout 7 |
+| Epochs | 10 epochs of 120 s |
 
 ## Measurements
 
 **Raspberry Pi 4B: head latency**
 
-| Layers on device | 1 | 5 | 10 | 15 |
+| Units on device | 1 | 5 | 10 | 15 |
 | --- | --- | --- | --- | --- |
 | Cumulative time (ms) | 80 | 294 | 544 | 914 |
 
 **Laptop: latency by core count**
 
-Each of the 45 layers measured with 1–5 cores. Table shows the VGG-19 total.
+Each of the 45 units measured with 1–5 cores. Table shows the VGG-19 total.
 
 | Cores | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
@@ -39,15 +40,15 @@ Each of the 45 layers measured with 1–5 cores. Table shows the VGG-19 total.
 
 **Intermediate data size**
 
-| Point | Input | After layers 1–4 | After 5 layers | After 10 layers |
+| Point | Input | After units 1–4 | After 5 units | After 10 units |
 | --- | --- | --- | --- | --- |
 | Size | 0.6 MB | 12.8 MB | 3.2 MB | 1.6 MB |
 
 ## Method
 
-- Simulation implemented with Claude on WSL
 - RAN-reserved cores change every epoch: edge 1 → 5 → 1, regional 5 → 1 → 5 (back-calculated from Fig. 2 of the paper)
 - Simulate every (PB, PT, NB, CB, NT, CT) that fits the remaining cores (exhaustive search) → pick the lowest cost J1 + J2 with mean latency ≤ τ
+- J1 = core usage cost, J2 = pod cold-start cost, normalized latency = mean latency / τ (≤ 1 meets the constraint)
 - Baselines: FO (no device computation), SSP (one split point, one pod), TSP (one pod per cloud)
 - PB = 0: no device computation (PB = 1 in the paper's notation)
 
@@ -73,7 +74,7 @@ Each of the 45 layers measured with 1–5 cores. Table shows the VGG-19 total.
 - Simulation based on measured latencies; no real k3s pods or wireless network
 - RAN-reserved cores and cost coefficients back-calculated from Fig. 2 of the paper
 - Interference factor (1.16, slowdown when pods share the laptop) applied even to a single pod. Without it, TSP also meets the constraint in all 10 epochs with 4 devices
-- Limited server resources: 5 cores each for edge and regional (28 in the paper) and CPU inference, so one VGG-19 pass takes 149–525 ms. Frame interval therefore extended to 0.7–1.4 s
+- Limited server resources: 5 cores each for edge and regional (28 in the paper) and CPU inference, so one VGG-19 pass takes 149–525 ms. Frame interval therefore extended to 0.8–1.4 s
 
 ## Possible extensions
 
